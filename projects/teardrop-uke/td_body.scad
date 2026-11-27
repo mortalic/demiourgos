@@ -1,7 +1,19 @@
 include <td_dims.scad>
 $fn = 120;
 
-base_flat = 4;
+// chamfered tail (see base_w / base_angle in td_dims): tangent point on the
+// bout circle, then the flat is placed where the base_angle tangent line
+// reaches half-width base_w/2
+rb_bout = bout_w/2;
+tan_h   = rb_bout*(1 - sin(base_angle));                 // tangent-point height
+tan_hw  = rb_bout*cos(base_angle);                        // ... half-width
+base_y  = tan_h - tan(base_angle)*(tan_hw - base_w/2);    // bed plane (model y)
+module body2d() {
+    hull() {
+        teardrop2d();
+        translate([-base_w/2, base_y]) square([base_w, 0.01]);
+    }
+}
 brace_h   = 8;
 brace_w   = 3.6;
 brace_xs  = [-34, 0, 34];
@@ -100,7 +112,7 @@ module feather_engrave() {
         rotate([0,0, 32]) translate([0, -75]) linear_extrude(1.9) feather2d(150);
 }
 module cavity_envelope() {
-    yb = base_flat + wall_th;
+    yb = base_y + wall_th;
     roof_y0 = 174;
     ridge_z = 46;
     union() {
@@ -114,12 +126,12 @@ module cavity_envelope() {
 module cavity() {
     intersection() {
         translate([0, 0, wall_th]) linear_extrude(body_depth - 2*wall_th)
-            offset(-wall_th) teardrop2d();
+            offset(-wall_th) body2d();
         cavity_envelope();
     }
 }
 module braces() {
-    y0 = base_flat + wall_th + 2; y1 = 168;
+    y0 = base_y + wall_th + 2; y1 = 168;
     intersection() {
         for (bx = brace_xs)
             translate([bx - brace_w/2, y0, wall_th - 0.6])
@@ -131,7 +143,7 @@ module body() {
     union() {
         difference() {
             union() {
-                linear_extrude(body_depth) teardrop2d();
+                linear_extrude(body_depth) body2d();
                 translate([0, saddle_y, body_depth - 0.2]) bridge();
             }
             cavity();
@@ -139,7 +151,8 @@ module body() {
                 cylinder(h = wall_th + 2, d = soundhole_d);
             mortise();
             feather_engrave();
-            translate([-200, -200, -10]) cube([400, 200 + base_flat, body_depth + 20]);
+            // bed plane: everything below base_y goes (the flat footprint)
+            translate([-200, -200, -10]) cube([400, 200 + base_y, body_depth + 20]);
         }
         braces();
     }

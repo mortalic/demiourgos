@@ -10,7 +10,7 @@ that slide together at a tenon/mortise joint.
 
 | File | Part |
 |------|------|
-| `td_body.scad` / `stl/td_body.stl` | Hollow teardrop soundbox: soundhole, bridge w/ saddle + 4 tie-holes, longitudinal back braces, neck mortise, engraved feather, flat tail base |
+| `td_body.scad` / `stl/td_body.stl` | Hollow teardrop soundbox: soundhole, bridge w/ saddle + 4 tie-holes, longitudinal back braces, neck mortise, engraved feather, 90 mm flat tail base with 46° chamfers (prints tail-down without supports) |
 | `td_neck.scad` / `stl/td_neck.stl` | Tapered fretboard w/ computed frets, nut, round back, rounded heel, headstock (4 tuners), mating tenon |
 | `td_dims.scad` | **Shared parameters** — edit here to change scale, body shape, action, etc. |
 | `td_assembly.scad` | Both parts placed together (for rendering only) |
@@ -19,7 +19,7 @@ that slide together at a tenon/mortise joint.
 
 - **Soprano**, 330.7 mm (13") scale; 12 frets, equal temperament
 - Nut width 35.6 mm; string action **0.5 mm @ 1st fret, 2.5 mm @ 12th**
-- Body 232 × 168 × 60 mm, ~2.6 mm walls; bridge 4-string @ 12 mm spacing
+- Body 222 × 168 × 60 mm, ~2.6 mm walls; bridge 4-string @ 12 mm spacing
 - Tie-ledge tunnels are sized **per string** (`str_d` in `td_dims.scad`, bore = string + 0.6 mm)
   so a double knot in the thin G/A strings can't pull through. String order is G C E A left to
   right with the soundboard toward you and the headstock up (right-handed); reverse `str_d` for
@@ -34,8 +34,10 @@ To re-generate STLs after editing: open in OpenSCAD and export, or
 ## Printing
 
 **Both parts print VERTICALLY** (the STLs are already oriented — just drop to bed).
-No supports are required: the body's internal cavity closes with a self-supporting gable roof,
-the back braces run straight up, and the headstock fuses into the neck (no empty layers).
+No supports are required: the body stands on a 90 × 60 mm flat with 46° chamfers up to the
+bout (`base_w` / `base_angle` in `td_dims.scad`), its internal cavity closes with a
+self-supporting gable roof, the back braces run straight up, and the headstock fuses into the
+neck (no empty layers).
 
 Tested on **Prusa XL (0.4 nozzle), Generic PLA, 0.20 mm STRUCTURAL**:
 

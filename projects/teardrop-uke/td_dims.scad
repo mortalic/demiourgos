@@ -15,6 +15,20 @@ wall_th     = 2.6;
 soundhole_y = 150;   // kept where it was
 soundhole_d = 46;
 nb_start    = 192;
+// Tail end that sits on the bed (the body prints tail-down). The bout circle
+// used to be cut flat 4 mm up, a ~51 mm wide patch where the wall left the
+// bed at only ~18 deg from horizontal — a 72 deg overhang that printed stringy
+// and would not stay down. Now a base_w flat with base_angle chamfers tangent
+// to the bout (Oct 26 2026). The flat lands wherever the tangents meet it
+// (base_y in td_body.scad, ~-5.2 at 61/46: the body grows that much at the
+// tail; nothing else moves since bridge/mortise y are absolute).
+base_w      = 90;    // flat footprint width. ~51 originally; 61 on Oct 26 (+5 per
+                     // side); 90 on Nov 27 2026 to shorten the print: a wider
+                     // flat raises the bed plane, base_y -5.3 -> +9.8, so the
+                     // body is 222.2 long instead of 237.3 (each +1 of base_w
+                     // takes ~0.52 off the length)
+base_angle  = 46;    // chamfer angle from horizontal; 1 deg past the 45 limit so
+                     // the slicer never sees it as an overhang
 
 // ---- bridge ----
 bridge_w    = 58;
