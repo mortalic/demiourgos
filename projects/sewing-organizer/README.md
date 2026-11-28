@@ -14,7 +14,7 @@ a printed part and is not in the STLs.
 - **Cushion cup** — 66 mm inside at the rim, narrowing 1.5 mm per side towards
   the floor, so the cushion wedges tighter the further it is pushed in.
 - **Magnetic pin zone** — a 72° segment of the trough, fenced off by two low
-  walls, with five 6 × 2 mm disc magnets under a 0.6 mm skin of floor. Loose
+  walls, with five 6.3 × 3 mm disc magnets under a 0.6 mm skin of floor. Loose
   pins dropped there stay there.
 - **Scissor rest** — a scallop in the rim so scissors leaning on the edge don't
   slide round.
@@ -25,12 +25,13 @@ a printed part and is not in the STLs.
 
 | Part | File | Notes |
 |---|---|---|
-| Dish | `stl/sewing_organizer_dish.stl` | As oriented, no supports. 150 × 150 × 34 mm, about 100 cm³ solid. |
+| Dish | `stl/sewing_organizer_dish.stl` | As oriented, no supports. 150 × 150 × 34 mm, about 112 cm³ solid. |
 | Puck | `stl/sewing_organizer_puck.stl` | Flat, no supports. 61.5 mm × 5 mm. |
 
-The magnet pockets open on the underside and bridge a 6 mm span, which needs no
-support. Push the magnets in after printing with a drop of superglue. Pockets
-are 6.2 mm across and 2.4 mm deep.
+The magnet pockets open on the underside and bridge a 6.5 mm span, which needs
+no support. Push the magnets in after printing with a drop of superglue. Pockets
+are 6.5 mm across and 3.4 mm deep, so a 3 mm magnet sits 0.4 mm below the
+underside.
 
 ## Make the cushion
 

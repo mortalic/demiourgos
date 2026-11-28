@@ -18,7 +18,7 @@ dish_d  = 150;   // outside diameter at the rim
 dish_h  = 32;    // height of the outer rim
 flare   = 25;    // outer wall lean from vertical (deg); keep <= 40 to print clean
 wall    = 3;     // outer wall thickness
-floor_t = 3;     // floor thickness (magnets live inside this)
+floor_t = 4;     // floor thickness (magnets live inside this)
 fillet  = 5;     // inside fillet where the trough floor meets the walls
 rim_r   = 1.4;   // rounding on the two rims
 base_chamfer = 0.8;
@@ -32,8 +32,8 @@ cup_h     = 34;  // cup rim height (a touch above the dish rim)
 pushout_d = 12;  // hole under the cushion: poke it out from below
 
 /* [Magnetic pin zone] */
-magnet_d    = 6;    // disc magnet diameter
-magnet_h    = 2;    // disc magnet thickness
+magnet_d    = 6.3;  // disc magnet diameter (measured)
+magnet_h    = 3;    // disc magnet thickness (measured)
 magnet_n    = 5;    // how many, in an arc under the trough floor
 magnet_pitch = 12;  // degrees between magnets
 magnet_fit  = 0.2;  // pocket diameter = magnet_d + this (push fit + a drop of glue)
