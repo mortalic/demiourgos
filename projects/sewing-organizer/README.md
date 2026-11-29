@@ -28,9 +28,9 @@ a printed part and is not in the STLs.
 | Dish | `stl/sewing_organizer_dish.stl` | As oriented, no supports. 150 × 150 × 34 mm, about 112 cm³ solid. |
 | Puck | `stl/sewing_organizer_puck.stl` | Flat, no supports. 61.5 mm × 5 mm. |
 
-The magnet pockets open on the underside and bridge a 6.5 mm span, which needs
+The magnet pockets open on the underside and bridge a 6.7 mm span, which needs
 no support. Push the magnets in after printing with a drop of superglue. Pockets
-are 6.5 mm across and 3.4 mm deep, so a 3 mm magnet sits 0.4 mm below the
+are 6.7 mm across and 3.4 mm deep, so a 3 mm magnet sits 0.4 mm below the
 underside.
 
 ## Make the cushion
@@ -59,5 +59,7 @@ likely to need changing:
 
 ## Status
 
-v1, not yet printed. The cushion fit (`puck_gap`, `cup_taper`) and the magnet
-pocket fit (`magnet_fit`) are untested.
+First print (Troodon 300, Sunlu Marble PLA, OrcaSlicer) came out well, but the
+6.5 mm magnet pockets were too tight for 6.3 mm magnets and needed heat to
+seat them. Pockets are now 6.7 mm (`magnet_fit = 0.4`), not yet reprinted. The
+cushion fit (`puck_gap`, `cup_taper`) is untested.

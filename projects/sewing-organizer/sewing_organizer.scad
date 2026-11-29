@@ -36,7 +36,8 @@ magnet_d    = 6.3;  // disc magnet diameter (measured)
 magnet_h    = 3;    // disc magnet thickness (measured)
 magnet_n    = 5;    // how many, in an arc under the trough floor
 magnet_pitch = 12;  // degrees between magnets
-magnet_fit  = 0.2;  // pocket diameter = magnet_d + this (push fit + a drop of glue)
+magnet_fit  = 0.4;  // pocket diameter = magnet_d + this. 0.2 printed too tight on
+                    // the Troodon (magnets needed heat to go in); 0.4 untested
 magnet_skin = 0.6;  // plastic left between magnet and the pins
 pin_zone_at  = -90; // direction of the pin zone (deg, 0 = +X)
 pin_zone_deg = 72;  // angular width between the two fences
